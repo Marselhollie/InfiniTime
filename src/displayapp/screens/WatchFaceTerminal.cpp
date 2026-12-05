@@ -100,7 +100,7 @@ WatchFaceTerminal::WatchFaceTerminal(DisplayApp* app,
   lv_obj_set_style_local_text_font(batteryValue, LV_LABEL_PART_MAIN, LV_STATE_DEFAULT, &jetbrains_mono_bold_20);
 
   labelMantra = lv_label_create(lv_scr_act(), nullptr);
-  lv_obj_set_style_local_text_color(labelMantra, LV_LABEL_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(0x006400));
+  lv_obj_set_style_local_text_color(labelMantra, LV_LABEL_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(0x39FF14));
   lv_obj_set_style_local_text_font(labelMantra, LV_LABEL_PART_MAIN, LV_STATE_DEFAULT, &jetbrains_mono_bold_20);
   lv_label_set_long_mode(labelMantra, LV_LABEL_LONG_SROLL);
   lv_label_set_anim_speed(labelMantra, 69);
@@ -110,7 +110,7 @@ WatchFaceTerminal::WatchFaceTerminal(DisplayApp* app,
   srand(dateTimeController.CurrentDateTime().time_since_epoch().count());
   lv_label_set_text(labelMantra, mantras[rand() % mantraCount]);
 
-lv_obj_set_style_local_bg_color(lv_scr_act(), LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(0xBFBFBF));
+lv_obj_set_style_local_bg_color(lv_scr_act(), LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, lv_color_hex(0x0D0D0D));
 lv_obj_set_style_local_bg_opa(lv_scr_act(), LV_OBJ_PART_MAIN, LV_STATE_DEFAULT, LV_OPA_COVER);
 
   lv_obj_align(container, nullptr, LV_ALIGN_IN_TOP_LEFT, 0, 7);
@@ -151,15 +151,15 @@ void WatchFaceTerminal::Refresh() {
         hour = hour - 12;
         ampmChar[0] = 'P';
       }
-      lv_label_set_text_fmt(labelTime, "#000000 %02d:%02d %s#", hour, minute, ampmChar);
+      lv_label_set_text_fmt(labelTime, "#CCFF99 %02d:%02d %s#", hour, minute, ampmChar);
     } else {
-      lv_label_set_text_fmt(labelTime, "#000000 %02d:%02d#", hour, minute);
+      lv_label_set_text_fmt(labelTime, "#CCFF99 %02d:%02d#", hour, minute);
     }
 
     currentDate = std::chrono::time_point_cast<std::chrono::days>(currentDateTime.Get());
     if (currentDate.IsUpdated()) {
       uint8_t day = dateTimeController.Day();
-      lv_label_set_text_fmt(labelDate, "#000000 %s %02d %04d#", dateTimeController.MonthShortToString(), day, dateTimeController.Year());
+      lv_label_set_text_fmt(labelDate, "#CCFF99 %s %02d %04d#", dateTimeController.MonthShortToString(), day, dateTimeController.Year());
     }
 
     if (dateTimeController.Seconds() == 0 && dateTimeController.Minutes() == 0 && dateTimeController.Hours() % 3 == 0) {
