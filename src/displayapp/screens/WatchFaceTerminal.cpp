@@ -23,11 +23,11 @@ static const char* mantras[] = {
   
   " How does the tone I respond shift my mood / image ",
 
-"  set Abstinence date / noFap ",
+"  NoPorn NoFap = luck ",
 
-  "Foresight   ",
+  " practice  ",
 
-  "Practice ",
+  "Remove I from responding ",
 
 "Optimum Pitch- speak from diaphragm more often",
 
